@@ -91,7 +91,9 @@ else:
 
 gamma = 0.95
 alpha = 0.1
-epsilon = 0.1
+epsilon = 0.01
+
+total_reward = 0.0
 
 for episode in range(300):
     observation, info = env.reset()
@@ -136,7 +138,8 @@ for episode in range(300):
         table[current_state_key][action] = new_q
         current_state_key = next_state_key
 
-    print(f"Episode {episode + 1} finished")
+    total_reward += reward
+    print(f"Episode {episode + 1} finished, Score: {total_reward}")
 
 with open("catch_game_table.pkl", "wb") as f:
     pickle.dump(table, f)
